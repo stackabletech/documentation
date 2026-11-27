@@ -37,7 +37,7 @@
 }
 
 .hljs-type,
-.hljs-class .hljs-title {
+.hljs-title.class_ {
   color: #458;
   font-weight: var(--monospace-font-weight-bold);
 }
@@ -59,8 +59,7 @@
   color: #990073;
 }
 
-.hljs-built_in,
-.hljs-builtin-name {
+.hljs-built_in {
   color: #0086b3;
 }
 
