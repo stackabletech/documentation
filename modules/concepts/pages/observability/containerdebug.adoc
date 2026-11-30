@@ -12,7 +12,7 @@ format should not be considered stable.
 == Configuration
 
 By default, `containerdebug` collects and logs the state of the container every 30 minutes.
-Following the Stackable xref:stacklet.adoc#roles[roles] and xref:stacklet.adoc#roles[role groups] concept, you can change the interval or turn `containerdebug` off with `config.containerdebug`, either at role or role group level:
+As with other Stackable configuration, you can change the interval or turn containerdebug off with `config.containerdebug.enabled`, at role or role group level. See xref:stacklet.adoc#roles[roles] and xref:stacklet.adoc#role-groups[role groups].
 
 [source,yaml]
 ----
@@ -23,9 +23,9 @@ spec:
         enabled: true # Default
         interval: 1h # Run it every hour in all worker role groups
     roleGroups:
-      normal: # Will run every hour, takes configurations above.
+      normal:  # Inherits the role configuration, so runs every hour
         replicas: 1
-      quiet: # Disabled containerdebug
+      quiet: # containerdebug is turned off
         replicas: 1
         config:
           containerdebug:
@@ -35,8 +35,8 @@ spec:
 `enabled`:: Whether the tool runs in the background of the product container. Defaults to `true`.
 `interval`:: The time between two runs, for example `30m`, `1h` or `2d`. Defaults to `30m` and must not be zero.
 
-When `containerdebug` is turned off, it writes none of the <<output,output>> described below, and its interval is not validated.
-Product specific configurations, are documented in the corresponding operators logging documentation.
+When `containerdebug` is turned off, it writes none of the <<output,output>> described below, and its interval setting is not validated.
+Product-specific configuration is documented in the logging documentation of the corresponding operator.
 
 == Output
 
