@@ -22,6 +22,7 @@ Each item links to its full entry, which says how to check whether you are affec
 
 *Before upgrading the operators:*
 
+* link:#prevent-secret-operator-crashloop-26_11_0[Prevent Secret Operator CrashLoop]: Convert the managed `tls` SecretClass to v1alpha2.
 * link:#product-lines-removed-26_11_0[Apache Airflow 2 and Apache Spark 3]: Migrate DAGs to Airflow 3 and jobs to Spark 4, and move the stacklets to a supported version
 * link:#kafka-opa-controllers-26_11_0[Apache Kafka with KRaft and OPA]: Extend the Rego rules for the controllers, otherwise the cluster is expected to stop working
 * link:#run-as-non-root-26_11_0[Custom images and Spark job images]: Ensure images run as a numeric, non-root user
@@ -1014,6 +1015,54 @@ These OpenShift versions are no longer supported:
 ====
 Work through the link:#upgrade-actions-26_11_0[list of actions] at the top of these release notes, and follow the xref:guides:upgrading-sdp.adoc[upgrade guide].
 ====
+
+===== [#prevent-secret-operator-crashloop-26_11_0]Prevent Secret Operator CrashLoop
+
+[.breaking-keyword]**Breaking**
+
+Before upgrading, convert the managed `tls` SecretClass apiVersion to `v1alpha2`.
+If this is not done, the 26.11.0 secret-operator Pod CrashLoops permanently and does not recover on its own.
+
+Why this happens:
+
+During startup it runs a GET for the `tls` SecretClass as `v1alpha2`.
+Because the object is still stored as `v1alpha1`, the API server must call the operator's own conversion webhook to convert it.
+That webhook is served by the Pod that is still starting, which is not yet in the Service endpoints, so the read fails and the process exits.
+Every restart repeats this.
+
+This affects you if the cluster was first installed with 25.7 or earlier **and** the upgrade to 25.11 was performed with a method that does not delete resources removed from the chart, such as `helm template | kubectl apply` or Argo CD without automated pruning.
+Installations upgraded with `helm upgrade` or `stackablectl` are not affected, and neither are clusters first installed with 25.11 or later.
+
+You can convert all SecretClass resources to `v1alpha2` like so:
+
+[source,shell]
+----
+kubectl get secretclass -o yaml | kubectl replace -f -
+----
+
+If the secret-operator pod is already CrashLooping, then the conversion webhook will be unreachable.
+
+Instead, modify the webhook Service to temporarily allow access to the webhook before the Pod is _Ready_, restart the pod, run the conversion once it is up, then restore the Service to how it was:
+
+IMPORTANT: If secret-operator is managed by Argo CD or another tool with self-healing enabled, disable self-healing for that application before you start.
+Otherwise the Service patch is reverted part-way through and the conversion fails.
+
+[source,shell]
+----
+# Modify the webhook Service to temporarily allow access to the secret-operator before its Pod is _Ready_
+kubectl -n stackable-operators patch svc secret-operator -p '{"spec":{"publishNotReadyAddresses":true}}'
+# Restart the secret-operator pod by label
+kubectl -n stackable-operators delete pod -l 'webhook.stackable.tech/conversion=enabled'
+# Wait for it to come up
+kubectl -n stackable-operators rollout status deploy/secret-operator --timeout=180s
+# Run the conversion
+kubectl get secretclass -o yaml | kubectl replace -f -
+# Restore the secret-operator service to how it was
+kubectl -n stackable-operators patch svc secret-operator -p '{"spec":{"publishNotReadyAddresses":false}}'
+# Restart the secret-operator to be sure it comes up as expected
+kubectl -n stackable-operators delete pod -l 'webhook.stackable.tech/conversion=enabled'
+kubectl -n stackable-operators rollout status deploy/secret-operator --timeout=180s
+----
 
 ===== Using stackablectl
 
