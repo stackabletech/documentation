@@ -1016,9 +1016,7 @@ These OpenShift versions are no longer supported:
 Work through the link:#upgrade-actions-26_11_0[list of actions] at the top of these release notes, and follow the xref:guides:upgrading-sdp.adoc[upgrade guide].
 ====
 
-[#prevent-secret-operator-crashloop-26_11_0]Prevent Secret Operator CrashLoop
-
-[.breaking-keyword]**Breaking**
+[#prevent-secret-operator-crashloop-26_11_0.breaking-keyword]**Breaking**
 
 Before upgrading, convert the managed `tls` SecretClass apiVersion to `v1alpha2`.
 If this is not done, the 26.11.0 secret-operator Pod CrashLoops permanently and does not recover on its own.
