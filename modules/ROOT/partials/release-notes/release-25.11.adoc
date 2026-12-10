@@ -777,6 +777,9 @@ These Kubernetes versions are no longer supported:
 
 This release is available in the RedHat Certified Operator Catalog for the following OpenShift versions:
 
+* `5.0`
+* `4.22`
+* `4.21`
 * `4.20`
 * `4.19`
 * `4.18`
