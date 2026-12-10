@@ -82,7 +82,8 @@ It queries Trino directly from that PC, without the Microsoft Cloud in the path.
 . In *File > Options and settings > Options > Security*, allow any extension to load, then restart Power BI Desktop.
 . Select *Get Data*, choose *Stackable Trino*, and enter the Trino coordinator's server, port and catalog.
 
-Each analyst connects with their own Trino credentials, or with Trino's browser login when *External authentication* is enabled in the connector's advanced options.
+Each analyst connects with their own Trino user name and password, so Trino needs a password-based authentication method.
+Trino's browser login (OAuth 2.0) isn't available in Power BI, because Power BI doesn't let the ODBC driver open a browser.
 
 To use the PostgreSQL-to-Trino gateway instead, deploy it as described in <<postgresql-to-trino-gateway>> and connect with Power BI's built-in *PostgreSQL database* connector.
 
