@@ -21,6 +21,8 @@ in the published bundle.
   https://fontawesome.com/license/free
 - highlight.js (https://highlightjs.org)
   BSD 3-Clause License, (c) 2006 Ivan Sagalaev and contributors
+  src/js/vendor/highlight-merge-html.module.js adapts a plugin from the
+  highlight.js project under the same license.
 - Asciidoctor Tabs (https://github.com/asciidoctor/asciidoctor-tabs)
   MIT License, (c) 2018-present Dan Allen
 - GitHub Octicons v11.2.0 (https://primer.style/octicons/)

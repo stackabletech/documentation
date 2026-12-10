@@ -1,4 +1,5 @@
 import hljs from 'highlight.js/lib/core'
+import mergeHTML from './highlight-merge-html.module.js'
 import asciidoc from 'highlight.js/lib/languages/asciidoc'
 import bash from 'highlight.js/lib/languages/bash'
 import diff from 'highlight.js/lib/languages/diff'
@@ -42,6 +43,9 @@ hljs.registerLanguage('sql', sql)
 hljs.registerLanguage('xml', xml)
 hljs.registerLanguage('yaml', yaml)
 hljs.registerLanguage('toml', ini)
+// The merge plugin puts the callouts back, so the HTML in code blocks is expected.
+hljs.configure({ ignoreUnescapedHTML: true })
+hljs.addPlugin(mergeHTML)
 
 for (const node of document.querySelectorAll('pre code.hljs[data-lang]')) {
   hljs.highlightElement(node)
