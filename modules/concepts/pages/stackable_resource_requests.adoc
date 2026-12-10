@@ -1,1 +1,5 @@
+// Operator release branches up to 26.7 include this page as `home:concepts:stackable_resource_requests.adoc`.
+// `home:` without a version resolves to the latest release, so the page stays as long as those branches are built.
+:page-llms-ignore:
+
 include::partial$stackable_resource_requests.adoc[]
