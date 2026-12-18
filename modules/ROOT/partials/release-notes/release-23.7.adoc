@@ -1,5 +1,7 @@
 == Release 23.7
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/23.7[Stackable Hub].
+
 This release introduces the specification of resource quotas and pod overrides and updates the product versions
 supported by SDP.
 
