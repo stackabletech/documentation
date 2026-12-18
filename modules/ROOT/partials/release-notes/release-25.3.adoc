@@ -3,6 +3,8 @@
 
 == Release 25.3
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/25.3[Stackable Hub].
+
 === 25.3.0
 
 Released on 2025-03-21.
