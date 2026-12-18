@@ -1,6 +1,57 @@
 == Release 26.7
 :secret-volume-annotation: secret-operator:volume.adoc#_secrets_stackable_techbackend_autotls_cert_domain_components_in_subject_dn
 
+=== 26.7.1
+
+Released on 2026-12-16.
+
+==== Platform fixes
+
+===== Apache Airflow
+
+* Previously, the Airflow scheduler printed the Airflow admin password to its container log during database initialization.
+  With this release, the password no longer appears in the log.
++
+--
+[CAUTION]
+====
+If you collected scheduler logs from an earlier release, **rotate** the admin password.
+====
+
+Fixed in https://github.com/stackabletech/airflow-operator/pull/886[airflow-operator#886], backported in https://github.com/stackabletech/airflow-operator/pull/907[airflow-operator#907].
+--
+
+* Previously, the Apache Airflow 3.2.2 scheduler could end up in a crash loop when using the Kubernetes executor if the scheduler Pod was stopped while tasks were still running, for example during a rolling update.
+  With this release, the scheduler starts up normally in this situation.
++
+Reported in https://github.com/stackabletech/airflow-operator/issues/855[airflow-operator#855], fixed in https://github.com/stackabletech/docker-images/pull/1709[docker-images#1709], backported in https://github.com/stackabletech/docker-images/pull/1772[docker-images#1772].
+
+===== Apache Spark
+
+* Previously, Spark applications would always report success on termination.
+  With this release, the return code is correctly propagated.
++
+Fixed in https://github.com/stackabletech/docker-images/pull/1595[docker-images#1595], backported in https://github.com/stackabletech/docker-images/pull/1597[docker-images#1597].
+
+* Previously, the submit Job of a SparkApplication and the Spark history server printed S3 credentials to their container logs.
+  With this release, the credentials are no longer printed.
++
+--
+[CAUTION]
+====
+If you collected these logs from an earlier release, **rotate** the S3 credentials.
+====
+
+Fixed in https://github.com/stackabletech/spark-k8s-operator/pull/796[spark-k8s-operator#796], backported in https://github.com/stackabletech/spark-k8s-operator/pull/821[spark-k8s-operator#821].
+--
+
+===== Open Policy Agent
+
+A specially crafted user id or username could alter the request that the user-info-fetcher sent to Keycloak or Entra, for example widening a user search.
+Such values are now always sent as data and can no longer change the request.
+
+Fixed in https://github.com/stackabletech/opa-operator/pull/909[opa-operator#909], backported in https://github.com/stackabletech/opa-operator/pull/923[opa-operator#923].
+
 === 26.7.0
 
 Released on 2026-07-21.
