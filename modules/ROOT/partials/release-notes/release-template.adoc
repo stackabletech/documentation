@@ -3,6 +3,8 @@
 
 == Release YY.M
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/YY.M[Stackable Hub].
+
 === YY.M.X
 
 Released on YYYY-MM-DD.
