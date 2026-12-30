@@ -1,5 +1,7 @@
 == Release 22.9
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/22.9[Stackable Hub].
+
 This is the second release of the Stackable Data Platform.
 It contains lots of new features and bugfixes.
 The main features focus on OpenShift support and security.

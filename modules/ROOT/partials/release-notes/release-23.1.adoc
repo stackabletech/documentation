@@ -1,5 +1,7 @@
 == Release 23.1
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/23.1[Stackable Hub].
+
 === 23.1.0
 
 Released on 2023-01-26.

@@ -1,5 +1,7 @@
 == Release 22.6
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/22.6[Stackable Hub].
+
 This is our first release of the Stackable Data Platform, bringing Kubernetes operators for 12 products as well as <<stackablectl>>, the commandline tool to easily install data products in Kubernetes Operators spin up production ready product applications.
 Also, there are some common features across all operators, such as monitoring, service discovery and configuration overrides.
 Find the <<Platform features>>, <<stackablectl,stackablectl features>> and <<operators>> below.

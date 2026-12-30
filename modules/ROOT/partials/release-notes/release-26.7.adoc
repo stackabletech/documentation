@@ -1,6 +1,8 @@
 == Release 26.7
 :secret-volume-annotation: secret-operator:volume.adoc#_secrets_stackable_techbackend_autotls_cert_domain_components_in_subject_dn
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/26.7[Stackable Hub].
+
 === 26.7.0
 
 Released on 2026-07-21.

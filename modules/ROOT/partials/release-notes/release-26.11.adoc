@@ -1,5 +1,7 @@
 == Release 26.11
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/26.11[Stackable Hub].
+
 === 26.11.0
 
 Released on 2026-11-20.

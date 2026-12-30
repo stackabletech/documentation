@@ -1,5 +1,7 @@
 == Release 22.11
 
+Product versions and supported platforms of this release are listed on the https://hub.stackable.tech/releases/22.11[Stackable Hub].
+
 === 22.11.0
 
 Released on 2022-11-09.

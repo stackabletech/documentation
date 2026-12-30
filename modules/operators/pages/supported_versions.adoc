@@ -10,50 +10,76 @@ Read about xref:concepts:product-image-selection.adoc[] to learn how to use a pa
 
 include::airflow:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/airflow[Apache Airflow page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Apache Druid
 
 include::druid:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/druid[Apache Druid page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
 
 == Apache HBase
 
 include::hbase:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/hbase[Apache HBase page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Apache HDFS
 
 include::hdfs:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/hdfs[Apache HDFS page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
 
 == Apache Hive
 
 include::hive:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/hive[Apache Hive page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Apache Kafka
 
 include::kafka:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/kafka[Apache Kafka page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
 
 == Apache NiFi
 
 include::nifi:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/nifi[Apache NiFi page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Open Policy Agent (OPA)
 
 include::opa:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/opa[Open Policy Agent (OPA) page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
 
 == OpenSearch
 
 include::opensearch:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/opensearch[OpenSearch page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Apache Spark on Kubernetes
 
 include::spark-k8s:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/spark[Apache Spark page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
 
 == Apache Superset
 
 include::superset:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/superset[Apache Superset page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Apache ZooKeeper
 
 include::zookeeper:partial$supported-versions.adoc[]
 
+The https://hub.stackable.tech/components/zookeeper[Apache ZooKeeper page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
+
 == Trino
 
 include::trino:partial$supported-versions.adoc[]
+
+The https://hub.stackable.tech/components/trino[Trino page on the Stackable Hub] shows which version shipped in which SDP release, with container images and SBOMs.
